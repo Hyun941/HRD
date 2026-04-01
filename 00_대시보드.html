@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Pretendard",sans-serif;background:#F4F3EF;color:#1C1B18;line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+</style>
+</head>
+<body>
+<style>
+.topbar{padding:14px 32px;background:#fff;border-bottom:1px solid #E6E4DE;display:flex;align-items:center;justify-content:space-between;}
+.topbar-logo{font-size:16px;font-weight:700;letter-spacing:-.02em;}
+.topbar-sub{font-size:12px;color:#999;}
+
+.hero{background:#1C1B18;padding:52px 32px 44px;}
+.hero-label{font-size:11px;font-weight:600;letter-spacing:.12em;color:#666;text-transform:uppercase;margin-bottom:14px;}
+.hero-title{font-size:36px;font-weight:700;color:#fff;letter-spacing:-.03em;line-height:1.2;margin-bottom:10px;}
+.hero-sub{font-size:14px;color:#777;}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#E6E4DE;border-bottom:1px solid #E6E4DE;}
+.kpi{background:#fff;padding:24px 28px;}
+.kpi-l{font-size:11px;color:#999;letter-spacing:.06em;margin-bottom:8px;}
+.kpi-v{font-size:28px;font-weight:700;letter-spacing:-.02em;}
+.kpi-u{font-size:13px;font-weight:400;color:#999;}
+
+.section{max-width:1080px;margin:0 auto;padding:40px 32px;}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:#999;text-transform:uppercase;}
+.sec-hr{flex:1;height:1px;background:#E6E4DE;}
+
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:52px;}
+.card{background:#fff;border:1px solid #E6E4DE;border-radius:14px;padding:22px;cursor:pointer;transition:.2s;text-decoration:none;color:inherit;display:block;}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.07);border-color:#ccc;}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.card-num{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.card-gubun{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;}
+.card-ncs{font-size:11px;color:#999;}
+.card-name{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:6px;letter-spacing:-.01em;}
+.card-instructor{font-size:12px;color:#999;margin-bottom:14px;}
+.card-meta-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.card-meta{font-size:12px;color:#aaa;}
+.card-total{font-size:16px;font-weight:700;letter-spacing:-.02em;}
+.card-bar-wrap{height:4px;background:#F0EFE9;border-radius:99px;overflow:hidden;}
+.card-bar{height:100%;border-radius:99px;transition:width .5s ease;}
+
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid #E6E4DE;margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap;}
+th{background:#F4F3EF;padding:11px 16px;text-align:right;font-weight:600;color:#666;border-bottom:1px solid #E6E4DE;font-size:11px;letter-spacing:.03em;}
+th.t-name-h{text-align:left;}
+td{padding:12px 16px;border-bottom:1px solid #F0EFE9;text-align:right;color:#444;}
+tr:last-child td{border-bottom:none;}
+td.t-name{text-align:left;font-weight:500;color:#1C1B18;display:flex;align-items:center;gap:8px;}
+td.t-total{font-weight:700;color:#1C1B18;}
+.t-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.footer{text-align:center;padding:40px;font-size:12px;color:#bbb;border-top:1px solid #E6E4DE;}
+</style>
+
+<div class="topbar">
+  <span class="topbar-logo">K-Hi-Tech 훈련과정</span>
+  <span class="topbar-sub">경북대학교 산학협력단</span>
+</div>
+
+<div class="hero">
+  <div class="hero-label">K-Hi-Tech Platform</div>
+  <div class="hero-title">훈련비 과정<br>세부예산 대시보드</div>
+  <div class="hero-sub">총 8개 과정 · 정기 6개 / 수시 2개</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-l">전체 예산 합계</div>
+    <div class="kpi-v">4,129<span class="kpi-u"> 만원</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">총 과정 수</div>
+    <div class="kpi-v">8<span class="kpi-u"> 개</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">총 훈련인원</div>
+    <div class="kpi-v">200<span class="kpi-u"> 명</span></div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-l">총 훈련시간</div>
+    <div class="kpi-v">91<span class="kpi-u"> h</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-head"><span class="sec-label">과정별 카드</span><div class="sec-hr"></div></div>
+  <div class="card-grid">
+      <a href="01_ChatGPT 기반 생성형 AI 입문과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#4361EE18;color:#4361EE;">#01</span>
+            <span class="card-gubun" style="background:#EEF2FF;color:#4361EE;">정기</span>
+          </div>
+          <span class="card-ncs">NCS 4</span>
+        </div>
+        <div class="card-name">ChatGPT 기반 생성형 AI 입문과정</div>
+        <div class="card-instructor">교강사 김소현</div>
+        <div class="card-meta-row">
+          <span class="card-meta">1일 · 4h · 25명</span>
+          <span class="card-total">3,850,000원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:52%;background:#4361EE;"></div>
+        </div>
+      </a>
+      <a href="02_프롬프트 기반 챗봇 서비스 제작과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#7209B718;color:#7209B7;">#02</span>
+            <span class="card-gubun" style="background:#EEF2FF;color:#4361EE;">정기</span>
+          </div>
+          <span class="card-ncs">NCS 4</span>
+        </div>
+        <div class="card-name">프롬프트 기반 챗봇 서비스 제작과정</div>
+        <div class="card-instructor">교강사 김명윤</div>
+        <div class="card-meta-row">
+          <span class="card-meta">1일 · 8h · 25명</span>
+          <span class="card-total">4,705,120원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:63%;background:#7209B7;"></div>
+        </div>
+      </a>
+      <a href="03_생성형AI를 활용한 데이터 분석 및 자동화 과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#06A77D18;color:#06A77D;">#03</span>
+            <span class="card-gubun" style="background:#EEF2FF;color:#4361EE;">정기</span>
+          </div>
+          <span class="card-ncs">NCS 5</span>
+        </div>
+        <div class="card-name">생성형AI를 활용한 데이터 분석 및 자동화 과정</div>
+        <div class="card-instructor">교강사 김소현</div>
+        <div class="card-meta-row">
+          <span class="card-meta">1일 · 8h · 25명</span>
+          <span class="card-total">5,375,120원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:72%;background:#06A77D;"></div>
+        </div>
+      </a>
+      <a href="04_바이브 코딩으로 배우는 AI 자동화 코드 실습 과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#F77F0018;color:#F77F00;">#04</span>
+            <span class="card-gubun" style="background:#EEF2FF;color:#4361EE;">정기</span>
+          </div>
+          <span class="card-ncs">NCS 5</span>
+        </div>
+        <div class="card-name">바이브 코딩으로 배우는 AI 자동화 코드 실습 과정</div>
+        <div class="card-instructor">교강사 김명윤</div>
+        <div class="card-meta-row">
+          <span class="card-meta">1일 · 8h · 25명</span>
+          <span class="card-total">5,385,120원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:73%;background:#F77F00;"></div>
+        </div>
+      </a>
+      <a href="05_ChatGPT 기반 비즈니스 데이터 분석 실무 과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#E6394618;color:#E63946;">#05</span>
+            <span class="card-gubun" style="background:#EEF2FF;color:#4361EE;">정기</span>
+          </div>
+          <span class="card-ncs">NCS 6</span>
+        </div>
+        <div class="card-name">ChatGPT 기반 비즈니스 데이터 분석 실무 과정</div>
+        <div class="card-instructor">교강사 김소현</div>
+        <div class="card-meta-row">
+          <span class="card-meta">1일 · 7h · 25명</span>
+          <span class="card-total">4,850,000원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:65%;background:#E63946;"></div>
+        </div>
+      </a>
+      <a href="06_고급 RAG 아키텍처 이해 및 실무 AI 챗봇 개발 과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#2B2D4218;color:#2B2D42;">#06</span>
+            <span class="card-gubun" style="background:#EEF2FF;color:#4361EE;">정기</span>
+          </div>
+          <span class="card-ncs">NCS 6</span>
+        </div>
+        <div class="card-name">고급 RAG 아키텍처 이해 및 실무 AI 챗봇 개발 과정</div>
+        <div class="card-instructor">교강사 김명윤</div>
+        <div class="card-meta-row">
+          <span class="card-meta">3일 · 24h · 25명</span>
+          <span class="card-total">7,375,000원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:100%;background:#2B2D42;"></div>
+        </div>
+      </a>
+      <a href="07_ChatGPT 기반 고객경험 전략 기획 과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#457B9D18;color:#457B9D;">#07</span>
+            <span class="card-gubun" style="background:#FFF3E8;color:#F77F00;">수시</span>
+          </div>
+          <span class="card-ncs">NCS 6</span>
+        </div>
+        <div class="card-name">ChatGPT 기반 고객경험 전략 기획 과정</div>
+        <div class="card-instructor">교강사 우명옥</div>
+        <div class="card-meta-row">
+          <span class="card-meta">2일 · 16h · 25명</span>
+          <span class="card-total">4,877,000원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:66%;background:#457B9D;"></div>
+        </div>
+      </a>
+      <a href="08_생성형 AI 제안서 검증 실무 과정.html" class="card">
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num" style="background:#6D687518;color:#6D6875;">#08</span>
+            <span class="card-gubun" style="background:#FFF3E8;color:#F77F00;">수시</span>
+          </div>
+          <span class="card-ncs">NCS 6</span>
+        </div>
+        <div class="card-name">생성형 AI 제안서 검증 실무 과정</div>
+        <div class="card-instructor">교강사 우명옥</div>
+        <div class="card-meta-row">
+          <span class="card-meta">2일 · 16h · 25명</span>
+          <span class="card-total">4,877,000원</span>
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar" style="width:66%;background:#6D6875;"></div>
+        </div>
+      </a></div>
+
+  <div class="sec-head"><span class="sec-label">예산 항목별 비교표</span><div class="sec-hr"></div></div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="t-name-h">과정명</th>
+          <th>예산합계</th>
+          <th>강사료</th>
+          <th>교재구입비</th>
+          <th>다과비</th>
+          <th>기타훈련비용</th>
+          <th>일반운영비</th>
+          <th>보조인력</th>
+          <th>여비</th>
+          <th>식비</th>
+        </tr>
+      </thead>
+      <tbody><tr><td class="t-name"><span class="t-dot" style="background:#4361EE;"></span>ChatGPT 기반 생성형 AI 입문과정</td><td class="t-total">3,850,000원</td><td>2,400,000원</td><td>750,000원</td><td>225,000원</td><td>225,000원</td><td>250,000원</td><td>—</td><td>—</td><td>—</td></tr><tr><td class="t-name"><span class="t-dot" style="background:#7209B7;"></span>프롬프트 기반 챗봇 서비스 제작과정</td><td class="t-total">4,705,120원</td><td>3,200,000원</td><td>500,000원</td><td>150,000원</td><td>150,000원</td><td>290,000원</td><td>165,120원</td><td>—</td><td>250,000원</td></tr><tr><td class="t-name"><span class="t-dot" style="background:#06A77D;"></span>생성형AI를 활용한 데이터 분석 및 자동화 과정</td><td class="t-total">5,375,120원</td><td>3,840,000원</td><td>500,000원</td><td>150,000원</td><td>150,000원</td><td>320,000원</td><td>165,120원</td><td>—</td><td>250,000원</td></tr><tr><td class="t-name"><span class="t-dot" style="background:#F77F00;"></span>바이브 코딩으로 배우는 AI 자동화 코드 실습 과정</td><td class="t-total">5,385,120원</td><td>3,840,000원</td><td>500,000원</td><td>150,000원</td><td>150,000원</td><td>330,000원</td><td>165,120원</td><td>—</td><td>250,000원</td></tr><tr><td class="t-name"><span class="t-dot" style="background:#E63946;"></span>ChatGPT 기반 비즈니스 데이터 분석 실무 과정</td><td class="t-total">4,850,000원</td><td>3,500,000원</td><td>500,000원</td><td>150,000원</td><td>150,000원</td><td>300,000원</td><td>—</td><td>—</td><td>250,000원</td></tr><tr><td class="t-name"><span class="t-dot" style="background:#2B2D42;"></span>고급 RAG 아키텍처 이해 및 실무 AI 챗봇 개발 과정</td><td class="t-total">7,375,000원</td><td>6,000,000원</td><td>250,000원</td><td>225,000원</td><td>75,000원</td><td>450,000원</td><td>—</td><td>—</td><td>375,000원</td></tr><tr><td class="t-name"><span class="t-dot" style="background:#457B9D;"></span>ChatGPT 기반 고객경험 전략 기획 과정</td><td class="t-total">4,877,000원</td><td>3,840,000원</td><td>250,000원</td><td>75,000원</td><td>75,000원</td><td>300,000원</td><td>—</td><td>87,000원</td><td>250,000원</td></tr><tr><td class="t-name"><span class="t-dot" style="background:#6D6875;"></span>생성형 AI 제안서 검증 실무 과정</td><td class="t-total">4,877,000원</td><td>3,840,000원</td><td>250,000원</td><td>75,000원</td><td>75,000원</td><td>300,000원</td><td>—</td><td>87,000원</td><td>250,000원</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div class="footer">K-Hi-Tech 플랫폼 사업 · 경북대학교 산학협력단</div>
+</body></html>
